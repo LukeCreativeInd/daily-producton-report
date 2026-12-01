@@ -132,25 +132,12 @@ def draw_meat_veg_section(
         return total
 
     # ---------- Meat Order (RIGHT column) ----------
+    # Only these raw chicken requirements still need daily preparation.
+    # Other meat requirements remain in their recipe and prepack sections.
     meat_order = [
-        ("CHUCK ROLL (LEBO)", get_total_recipe_ingredient("Lebanese Beef Stew", "Chuck Diced")),
-        ("BEEF TOPSIDE (MONG)", get_total_recipe_ingredient("Mongolian Beef", "Topside Steak")),
+        ("RAW ROAST CHICKEN", get_total_bulk_ingredient("Moroccan Chicken", "Chicken")),
         (
-            "MINCE",
-            sum_totals_recipe_ingredients(
-                ["Spaghetti Bolognese", "Shepherd's Pie", "Beef Chow Mein", "Beef Burrito Bowl"],
-                "Beef Mince",
-            )
-            + sum_totals_recipe_ingredients(["Beef Meatballs"], "Mince"),
-        ),
-        (
-            "TOPSIDE STEAK",
-            get_total_bulk_ingredient("Steak", "Steak"),
-        ),
-        ("LAMB SHOULDER", get_total_bulk_ingredient("Lamb Marinate", "Lamb Shoulder")),
-        ("MORROCAN CHICKEN", get_total_bulk_ingredient("Moroccan Chicken", "Chicken")),
-        (
-            "ITALIAN CHICKEN",
+            "RAW ITALIAN CHICKEN",
             sum_totals_recipe_ingredients(
                 ["Chicken with Sweet Potato and Beans", "Chicken Parma"],
                 "Chicken",
@@ -158,62 +145,28 @@ def draw_meat_veg_section(
             ),
         ),
         (
-            "NORMAL CHICKEN",
+            "RAW NORMAL CHICKEN",
             sum_totals_recipe_ingredients(
                 ["Chicken Pesto Pasta", "Chicken and Broccoli Pasta", "Butter Chicken", "Thai Green Chicken Curry", "Creamy Chicken & Mushroom Gnocchi"],
                 "Chicken",
                 multiplier=130,
             ),
         ),
-        ("PREMIXED CHICKEN", get_total_bulk_ingredient("Premixed Chicken Thigh", "Premixed Chicken Thigh")),
     ]
 
     # ---------- Veg Prep (LEFT column) ----------
     veg_prep = [
         ("10MM DICED CARROT", get_batch_total("Lebanese Beef Stew", "Carrot")),
-        ("10MM DICED POTATO (LEBO)", get_batch_total("Lebanese Beef Stew", "Potato")),
-        (
-            "10MM DICED ZUCCHINI",
-            meal_recipes.get("Moroccan Chicken", {}).get("sub_section", {}).get("ingredients", {}).get("Zucchini", 0)
-            * meal_totals.get("MOROCCAN CHICKEN".upper(), 0),
-        ),
-        ("5MM DICED CABBAGE", get_batch_total("Beef Chow Mein", "Cabbage")),
-        (
-            "5MM DICED CAPSICUM",
-            get_batch_total("Shepherd's Pie", "Capsicum")
-            + get_batch_total("Beef Burrito Bowl", "Capsicum")
-            + (
-                meal_recipes.get("Moroccan Chicken", {}).get("sub_section", {}).get("ingredients", {}).get("Red Capsicum", 0)
-                * meal_totals.get("MOROCCAN CHICKEN".upper(), 0)
-            ),
-        ),
-        ("5MM DICED CARROTS", get_batch_total("Shepherd's Pie", "Carrots") + get_batch_total("Beef Chow Mein", "Carrot")),
-        ("5MM DICED CELERY", get_batch_total("Beef Chow Mein", "Celery")),
-        ("5MM DICED MUSHROOMS", get_batch_total("Shepherd's Pie", "Mushroom")),
-        (
-            "5MM DICED ONION",
-            get_batch_total("Spaghetti Bolognese", "Onion")
-            + get_batch_total("Beef Chow Mein", "Onion")
-            + get_batch_total("Shepherd's Pie", "Onion")
-            + get_batch_total("Beef Burrito Bowl", "Onion")
-            + get_batch_total("Beef Meatballs", "Onion")
-            + get_batch_total("Lebanese Beef Stew", "Onion")
-            + (
-                meal_recipes.get("Moroccan Chicken", {}).get("sub_section", {}).get("ingredients", {}).get("Onion", 0)
-                * meal_totals.get("MOROCCAN CHICKEN".upper(), 0)
-            ),
-        ),
-        ("5MM MONGOLIAN CAPSICUM", get_batch_total("Mongolian Beef", "Capsicum")),
-        ("5MM MONGOLIAN ONION", get_batch_total("Mongolian Beef", "Onion")),
+        ("20MM DICED POTATO (LEBO)", get_batch_total("Lebanese Beef Stew", "Potato")),
+        ("30MM MONGOLIAN CAPSICUM", get_batch_total("Mongolian Beef", "Capsicum")),
+        ("30MM MONGOLIAN ONION", get_batch_total("Mongolian Beef", "Onion")),
         ("BROCCOLI", get_batch_total("Chicken and Broccoli Pasta", "Broccoli")
          + get_bulk_total("Creamy Fettuccine", "Steamed Broccoli")),
         ("30MM DICED PUMPKIN", get_bulk_total("Sunday Roast Vegetables", "Roast Diced Pumpkin")),
-        ("20MM CARROT DISCS", get_bulk_total("Sunday Roast Vegetables", "Roast Carrot Discs")),
-        ("CRATED CARROTS", get_batch_total("Spaghetti Bolognese", "Carrot")),
-        ("CRATED ZUCCHINI", get_batch_total("Spaghetti Bolognese", "Zucchini")),
-        ("LEMON POTATO", get_bulk_total("Roasted Lemon Potatoes", "Potatoes")),
-        ("ROASTED PARMA POTATO", get_bulk_total("Roasted Parma Potatoes", "Roasted Potatoes")),
-        ("THAI POTATOS", get_bulk_total("Roasted Thai Potatoes", "Potato")),
+        ("20MM DICED CARROT", get_bulk_total("Sunday Roast Vegetables", "Roast Carrot Discs")),
+        ("LEMON POTATO WEDGES", get_bulk_total("Roasted Lemon Potatoes", "Potatoes")),
+        ("PARMA POTATO WEDGES", get_bulk_total("Roasted Parma Potatoes", "Roasted Potatoes")),
+        ("20MM THAI POTATO", get_bulk_total("Roasted Thai Potatoes", "Potato")),
         ("SPINACH", get_total_from_chicken_mixing()),
         ("RED ONION", get_bulk_total("Lamb Onion Marinated", "Red Onion")),
         ("PARSLEY", get_bulk_total("Lamb Onion Marinated", "Parsley")),
