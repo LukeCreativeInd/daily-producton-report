@@ -183,10 +183,10 @@ def draw_summary_section(pdf, df, brand_names, production_date):
     # ---- Use By Dates block (below meal summary table) ----
     # Dates are inclusive of production date (e.g. 28 days incl today => today + 27)
     use_by = [
-        ("Family Lasagna", production_date + timedelta(days=27)),
         ("Beef Lasagna", production_date + timedelta(days=20)),
         ("Individual Meals", production_date + timedelta(days=13)),
         ("Beef Chow Mein", production_date + timedelta(days=17)),
+        ("Shepherd's Pie", production_date + timedelta(days=17)),
     ]
     pdf.ln(3)
     pdf.set_x(10)
