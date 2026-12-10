@@ -62,7 +62,7 @@ bulk_sections = [
      "meals": {"Chicken Parma": 186, "Lamb Souvlaki": 173.6,
                "Smashed Burger": 198.4, "Sunday Roast Lamb": 124}},
 
-    {"title": "Roasted Lemon Potatoes", "batch_ingredient": "Potatoes", "batch_size": 63,
+    {"title": "Roasted Lemon Potatoes", "batch_ingredient": "Potatoes", "batch_size": 38,
      "ingredients": {"Potatoes": 207, "Oil": 2, "Salt": 1.2},
      "meals": ["Roasted Lemon Chicken & Potatoes"]},
 
