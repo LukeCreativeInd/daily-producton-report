@@ -260,25 +260,25 @@ def build_daily_report(frame, brands, production_date, bulk_toggles=None):
     pdf = ProductionPDF(header_date_str=production_date.strftime('%d/%m/%Y'))
     pdf.pending_recipes = pending
     pdf.set_auto_page_break(False)
-    for copy_no in (1, 2):
-        pdf.copy_no, pdf.copy_total = copy_no, 2
+    for copy_no in (1,):
+        pdf.copy_no, pdf.copy_total = copy_no, 1
         draw_summary_section(pdf, frame, brands, production_date)
     # Separate control sheets for the brands included in this run.
     pdf.copy_no, pdf.copy_total = 1, 1
     for brand in brands:
         draw_quality_control_section(pdf, frame, brand)
     args = ([10, 110], 90, 6, 4, 280)
-    for copy_no in (1, 2, 3):
-        pdf.copy_no, pdf.copy_total = copy_no, 3
+    for copy_no in (1,):
+        pdf.copy_no, pdf.copy_total = copy_no, 1
         draw_bulk_section(pdf, totals, *args)
-    for copy_no in (1, 2):
-        pdf.copy_no, pdf.copy_total = copy_no, 2
+    for copy_no in (1,):
+        pdf.copy_no, pdf.copy_total = copy_no, 1
         pdf.add_page()
         draw_recipes_section(pdf, totals, *args, meal_recipes_override=recipes)
     pdf.copy_no, pdf.copy_total = 1, 1
     draw_prepack_room_section(pdf, totals, *args)
-    for copy_no in (1, 2, 3):
-        pdf.copy_no, pdf.copy_total = copy_no, 3
+    for copy_no in (1, 2):
+        pdf.copy_no, pdf.copy_total = copy_no, 2
         draw_meat_veg_section(pdf, totals, recipes, bulk_sections, *args)
     return bytes(pdf.output())
 

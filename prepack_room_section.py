@@ -1,4 +1,5 @@
 from quantities import normalize_meal_totals
+from bulk_section import bulk_sections
 import math
 from utils import fmt_int_up, fmt_qty
 
@@ -336,6 +337,21 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     pdf.ln(ch)
 
     heights[col] = pdf.get_y() + pad
+    # Green Beans: reuse the bulk definition without printing it in Bulk.
+    green_beans = next(sec for sec in bulk_sections if sec["title"] == "Green Beans")
+    qty = green_beans["ingredients"]["Green Beans"]
+    meals = sum(int(meal_totals.get(meal.upper(), 0) or 0) for meal in green_beans["meals"])
+    heights, col = ensure_space_in_group(heights, 3 * ch + pad, "Ingredients to Get Ready")
+    x = xpos[col]
+    pdf.set_xy(x, heights[col])
+    table_title(x, "Green Beans")
+    table_headers(x, [("Ingredient", .4), ("Qty", .2), ("Meals", .2), ("Total", .2)])
+    pdf.set_x(x)
+    for value, width in [("Green Beans", .4), (fmt_qty(qty), .2),
+                         (str(meals), .2), (fmt_int_up(qty * meals), .2)]:
+        pdf.cell(col_w * width, ch, value, 1)
+    pdf.ln(ch)
+    heights[col] = pdf.get_y() + pad
     end_group(heights)
 
     # -------------------
@@ -544,15 +560,6 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
         include_total=True,
     )
 
-    # Chicken Thigh
-    draw_cooked_check_table(
-        "Chicken Thigh",
-        [
-            ("Roasted Lemon Chicken", lemon_meals, 130),
-        ],
-        include_total=True,
-    )
-
     # Meat
     lamb_meals = get_meals("Lamb Souvlaki")
     lamb_total = lamb_meals * 111
@@ -586,54 +593,18 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     pdf.ln(ch)
     heights[col] = pdf.get_y() + pad
 
-    # Pre Cooked
+    # Roast Chicken
     moroccan_meals = get_meals("Moroccan Chicken", "MORROCAN CHICKEN", "Moroccan", "MORROCAN")
 
     draw_cooked_check_table(
-        "Pre Cooked",
+        "Roast Chicken",
         [
             ("Moroccan Chicken", moroccan_meals, 140),
+            ("Roasted Lemon Chicken", lemon_meals, 130),
         ],
         include_total=False,
     )
 
-    # Lamb Recipe Cooked
-    # Souvlaki seasoning remains specific to the souvlaki portion of cooked lamb.
-    # Salt = 0.5% of lamb,
-    # oregano = 0.75% of lamb, with batches kept around 10kg each.
-    salt_total = lamb_total * 0.005
-    oregano_total = lamb_total * 0.0075
-    lamb_recipe_total = lamb_total + salt_total + oregano_total
-    lamb_recipe_batches = math.ceil(lamb_recipe_total / 10000) if lamb_recipe_total else 1
-
-    lamb_recipe_rows = [
-        ("Lamb", lamb_total),
-        ("Salt", salt_total),
-        ("Oregano", oregano_total),
-    ]
-
-    block_h = (2 + len(lamb_recipe_rows)) * ch + pad
-    heights, col = ensure_space_in_group(heights, block_h, "Prepack Cooked Ingredient Checks")
-    x = xpos[col]
-    y = heights[col]
-    pdf.set_xy(x, y)
-
-    table_title(x, "Lamb Recipe Cooked")
-    table_headers(x, [("Description", 0.28), ("Qty (g)", 0.20), ("%", 0.15), ("Total (g)", 0.20), ("Times", 0.17)])
-
-    for idx, (desc, qty_total) in enumerate(lamb_recipe_rows):
-        pct = (qty_total / lamb_recipe_total) if lamb_recipe_total else 0
-        qty_per_batch = math.ceil(qty_total / lamb_recipe_batches) if lamb_recipe_batches else qty_total
-
-        pdf.set_x(x)
-        pdf.cell(col_w * 0.28, ch, desc[:20], 1)
-        pdf.cell(col_w * 0.20, ch, fmt_int_up(qty_total), 1)
-        pdf.cell(col_w * 0.15, ch, f"{pct:.2%}", 1)
-        pdf.cell(col_w * 0.20, ch, fmt_int_up(qty_per_batch), 1)
-        pdf.cell(col_w * 0.17, ch, str(int(lamb_recipe_batches)) if idx == 0 else "", 1)
-        pdf.ln(ch)
-
-    heights[col] = pdf.get_y() + pad
     end_group(heights)
 
     return pdf.get_y()

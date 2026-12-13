@@ -160,7 +160,12 @@ def draw_bulk_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=No
         pdf.ln(ch)
         pdf.set_font("Arial", "", 8)
 
+    # Keep definitions available to downstream meat and vegetable calculations.
     for sec in bulk_sections:
+        if sec["title"] in {"Premixed Chicken Thigh", "Moroccan Chicken",
+                            "Lamb Marinate", "Sunday Roast Vegetables",
+                            "Creamy Fettuccine", "Green Beans"}:
+            continue
         if sec.get("custom_type") == "roasted_potato_split":
             heights, col = ensure_space(heights, 5 * ch + pad, title1)
             x = xpos[col]
