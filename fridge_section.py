@@ -1,3 +1,4 @@
+from ingredient_labels import ingredient_cell
 from quantities import normalize_meal_totals
 import math
 from utils import fmt_int_up, fmt_weight
@@ -37,7 +38,7 @@ def draw_fridge_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=
         amt = meal_totals.get(meal_key.upper(), 0)
         total = qty * amt
         pdf.set_x(left_x)
-        pdf.cell(col_w * 0.4, ch, sauce, 1)
+        ingredient_cell(pdf, col_w * 0.4, ch, "fridge_section", "Sauces to Prepare", sauce)
         pdf.cell(col_w * 0.2, ch, fmt_int_up(qty), 1)
         pdf.cell(col_w * 0.2, ch, str(int(amt)), 1)
         pdf.cell(col_w * 0.2, ch, fmt_int_up(total), 1)
@@ -52,7 +53,7 @@ def draw_fridge_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=
 
     pdf.set_x(right_x)
     pdf.set_font("Arial", "B", 8)
-    for h, w in [("Ingredient", 0.23), ("Qty", 0.17), ("Amt", 0.17), ("Total", 0.21), ("Batches", 0.22)]:
+    for h, w in [("Ingredient", 0.4), ("Qty", 0.16), ("Amt", 0.13), ("Total", 0.17), ("Batches", 0.14)]:
         pdf.cell(col_w * w, ch, h, 1)
     pdf.ln(ch)
 
@@ -64,11 +65,11 @@ def draw_fridge_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=
         total = qty * amt
         total_per_batch = math.ceil(total / batches) if batches else total
         pdf.set_x(right_x)
-        pdf.cell(col_w * 0.23, ch, ing, 1)
-        pdf.cell(col_w * 0.17, ch, fmt_int_up(qty), 1)
-        pdf.cell(col_w * 0.17, ch, str(int(amt)), 1)
-        pdf.cell(col_w * 0.21, ch, fmt_int_up(total_per_batch), 1)
-        pdf.cell(col_w * 0.22, ch, str(batches), 1)
+        ingredient_cell(pdf, col_w * 0.4, ch, "fridge_section", "Beef Burrito Mix", ing)
+        pdf.cell(col_w * 0.16, ch, fmt_int_up(qty), 1)
+        pdf.cell(col_w * 0.13, ch, str(int(amt)), 1)
+        pdf.cell(col_w * 0.17, ch, fmt_int_up(total_per_batch), 1)
+        pdf.cell(col_w * 0.14, ch, str(batches), 1)
         pdf.ln(ch)
     right_end_y = pdf.get_y()
 
@@ -91,7 +92,7 @@ def draw_fridge_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=
     for ing, qty in [("Napoli Sauce", 50), ("Mozzarella Cheese", 40)]:
         total = qty * parma_amt
         pdf.set_x(left_x)
-        pdf.cell(col_w * 0.4, ch, ing, 1)
+        ingredient_cell(pdf, col_w * 0.4, ch, "fridge_section", "Parma Mix", ing)
         pdf.cell(col_w * 0.2, ch, fmt_int_up(qty), 1)
         pdf.cell(col_w * 0.2, ch, str(int(parma_amt)), 1)
         pdf.cell(col_w * 0.2, ch, fmt_int_up(total), 1)
@@ -118,7 +119,7 @@ def draw_fridge_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=
     sundried_total = sundried_qty * pesto_meals
 
     pdf.set_x(left_x)
-    pdf.cell(col_w * 0.4, ch, "Sundried Tomatos", 1)
+    ingredient_cell(pdf, col_w * 0.4, ch, "fridge_section", "Chicken Pesto Sundried", "Sundried Tomatos")
     pdf.cell(col_w * 0.2, ch, fmt_int_up(sundried_qty), 1)
     pdf.cell(col_w * 0.2, ch, str(int(pesto_meals)), 1)
     pdf.cell(col_w * 0.2, ch, fmt_int_up(sundried_total), 1)

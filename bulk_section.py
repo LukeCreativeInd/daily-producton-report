@@ -1,3 +1,4 @@
+from ingredient_labels import ingredient_cell
 from quantities import normalize_meal_totals
 import math
 from datetime import datetime
@@ -178,7 +179,8 @@ def draw_bulk_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=No
             for ingredient in totals:
                 qty = "" if ingredient == "Roasted Potatoes" else fmt_qty(sec["ingredients"][ingredient])
                 pdf.set_x(x)
-                for value, width in [(ingredient, .4), (qty, .15), (str(meals), .15),
+                ingredient_cell(pdf, col_w * .4, ch, "bulk_section", sec["title"], ingredient)
+                for value, width in [(qty, .15), (str(meals), .15),
                                      (str(per_batch[ingredient]), .15),
                                      (str(batches) if ingredient == "Roasted Potatoes" else "", .15)]:
                     pdf.cell(col_w * width, ch, value, 1)
@@ -217,7 +219,7 @@ def draw_bulk_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=No
 
             def pasta_row(label, qty_per, meals_display, total_display, batch_display=""):
                 pdf.set_x(x)
-                pdf.cell(col_w * 0.4, ch, str(label)[:20], 1)
+                ingredient_cell(pdf, col_w * 0.4, ch, "bulk_section", sec["title"], label, 20)
                 pdf.cell(col_w * 0.15, ch, fmt_qty(qty_per), 1)
                 pdf.cell(col_w * 0.15, ch, str(meals_display), 1)
                 pdf.cell(col_w * 0.15, ch, fmt_int_up(total_display), 1)
@@ -260,7 +262,7 @@ def draw_bulk_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=No
 
             def rice_row(label, qty_per, meals_display, total_display, batch_display=""):
                 pdf.set_x(x)
-                pdf.cell(col_w * 0.4, ch, str(label)[:20], 1)
+                ingredient_cell(pdf, col_w * 0.4, ch, "bulk_section", sec["title"], label, 20)
                 pdf.cell(col_w * 0.15, ch, fmt_qty(qty_per), 1)
                 pdf.cell(col_w * 0.15, ch, str(meals_display), 1)
                 pdf.cell(col_w * 0.15, ch, fmt_int_up(total_display), 1)
@@ -312,7 +314,7 @@ def draw_bulk_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=No
             lbl = str(batches) if ingr == sec.get('batch_ingredient') else ""
 
             pdf.set_x(x)
-            pdf.cell(col_w * 0.4, ch, str(ingr)[:20], 1)
+            ingredient_cell(pdf, col_w * 0.4, ch, "bulk_section", sec["title"], ingr, 20)
             pdf.cell(col_w * 0.15, ch, fmt_qty(per), 1)  # per-unit exact
             pdf.cell(col_w * 0.15, ch, str(total_meals), 1)
             pdf.cell(col_w * 0.15, ch, fmt_int_up(adj), 1)  # totals rounded

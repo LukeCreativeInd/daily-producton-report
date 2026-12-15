@@ -1,3 +1,4 @@
+from ingredient_labels import ingredient_cell
 from quantities import normalize_meal_totals
 from bulk_section import bulk_sections
 import math
@@ -96,7 +97,8 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
         table_headers(x, [("Ingredient", 0.4), ("Qty", 0.2), ("Amt", 0.2), ("Total", 0.2)])
         amt = meal_totals.get(meal.upper(), 0)
         pdf.set_x(x)
-        for value, width in [(ingredient, .4), (fmt_qty(qty), .2),
+        ingredient_cell(pdf, col_w * .4, ch, "prepack_room_section", title, ingredient)
+        for value, width in [(fmt_qty(qty), .2),
                              (str(amt), .2), (fmt_int_up(qty * amt), .2)]:
             pdf.cell(col_w * width, ch, value, 1)
         pdf.ln(ch)
@@ -128,7 +130,7 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     for ing, am in lamb["ingredients"]:
         req = (am * tm)
         pdf.set_x(x)
-        pdf.cell(col_w * 0.3, ch, str(ing)[:20], 1)
+        ingredient_cell(pdf, col_w * 0.3, ch, "prepack_room_section", lamb["title"], ing, 20)
         pdf.cell(col_w * 0.2, ch, fmt_qty(am), 1)          # exact
         pdf.cell(col_w * 0.2, ch, str(int(tm)), 1)
         pdf.cell(col_w * 0.3, ch, fmt_int_up(req), 1)       # totals rounded up
@@ -176,7 +178,8 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
             steak_meals = meal_totals.get("STEAK WITH MUSHROOM SAUCE", 0)
             fettuccine_meals = meal_totals.get("CREAMY FETTUCCINE", 0)
             pdf.set_x(x)
-            for value, width in [("Mushroom", .4), ("", .2),
+            ingredient_cell(pdf, col_w * .4, ch, "prepack_room_section", "Sauces to Get Ready", "Mushroom")
+            for value, width in [("", .2),
                                  (str(steak_meals + fettuccine_meals), .2),
                                  (fmt_int_up(100 * steak_meals + 170 * fettuccine_meals), .2)]:
                 pdf.cell(col_w * width, ch, value, 1)
@@ -185,7 +188,7 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
         if sauce == "Chunky Salsa":
             # Qty blank; total is 45g per burrito meal.
             pdf.set_x(x)
-            pdf.cell(col_w * 0.4, ch, "Chunky Salsa", 1)
+            ingredient_cell(pdf, col_w * 0.4, ch, "prepack_room_section", "Sauces to Get Ready", "Chunky Salsa")
             pdf.cell(col_w * 0.2, ch, "", 1)  # qty blank
             pdf.cell(col_w * 0.2, ch, str(int(chunky_salsa_amt)), 1)
             pdf.cell(col_w * 0.2, ch, fmt_int_up(chunky_salsa_total), 1)
@@ -201,7 +204,7 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
             amt = meal_totals.get(meal_key.upper(), 0) or 0
         total = qty * amt
         pdf.set_x(x)
-        pdf.cell(col_w * 0.4, ch, sauce, 1)
+        ingredient_cell(pdf, col_w * 0.4, ch, "prepack_room_section", "Sauces to Get Ready", sauce)
         pdf.cell(col_w * 0.2, ch, fmt_qty(qty), 1)          # exact
         pdf.cell(col_w * 0.2, ch, str(int(amt)), 1)
         pdf.cell(col_w * 0.2, ch, fmt_int_up(total), 1)     # totals rounded up
@@ -230,7 +233,7 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
         amt = meal_totals.get(meal_key.upper(), 0) or 0
         total = qty * amt
         pdf.set_x(x)
-        pdf.cell(col_w * 0.4, ch, meat_mix[:20], 1)
+        ingredient_cell(pdf, col_w * 0.4, ch, "prepack_room_section", "Meat to Get Ready", meat_mix, 20)
         pdf.cell(col_w * 0.2, ch, fmt_qty(qty), 1)          # exact
         pdf.cell(col_w * 0.2, ch, str(int(amt)), 1)
         pdf.cell(col_w * 0.2, ch, fmt_int_up(total), 1)     # totals rounded up
@@ -260,7 +263,7 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     for ing, qty, amt in parma_rows:
         total = qty * amt
         pdf.set_x(x)
-        pdf.cell(col_w * 0.4, ch, ing[:20], 1)
+        ingredient_cell(pdf, col_w * 0.4, ch, "prepack_room_section", "Parma Cheese", ing, 20)
         pdf.cell(col_w * 0.2, ch, fmt_qty(qty), 1)
         pdf.cell(col_w * 0.2, ch, str(int(amt)), 1)
         pdf.cell(col_w * 0.2, ch, fmt_int_up(total), 1)
@@ -284,7 +287,8 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     table_headers(x, [("Ingredient", .32), ("Qty (g)", .15), ("Meals", .15),
                       ("Total (g)", .20), ("Bags (6kg)", .18)])
     pdf.set_x(x)
-    for value, width in [("White Mashed Potato", .32), ("152", .15),
+    ingredient_cell(pdf, col_w * .32, ch, "prepack_room_section", "White Mashed Potato", "White Mashed Potato")
+    for value, width in [("152", .15),
                          (str(mash_meals), .15), (str(mash_required), .20), (str(mash_bags), .18)]:
         pdf.cell(col_w * width, ch, value, 1)
     pdf.ln(ch)
@@ -330,7 +334,7 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     table_headers(x, [("Ingredient", 0.4), ("Qty", 0.2), ("Meals", 0.2), ("Total", 0.2)])
 
     pdf.set_x(x)
-    pdf.cell(col_w * 0.4, ch, "Sundried Tomatos", 1)
+    ingredient_cell(pdf, col_w * 0.4, ch, "prepack_room_section", "Chicken Pesto Sundried", "Sundried Tomatos")
     pdf.cell(col_w * 0.2, ch, fmt_qty(sundried_qty), 1)
     pdf.cell(col_w * 0.2, ch, str(int(pesto_meals)), 1)
     pdf.cell(col_w * 0.2, ch, fmt_int_up(sundried_total), 1)
@@ -347,7 +351,8 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     table_title(x, "Green Beans")
     table_headers(x, [("Ingredient", .4), ("Qty", .2), ("Meals", .2), ("Total", .2)])
     pdf.set_x(x)
-    for value, width in [("Green Beans", .4), (fmt_qty(qty), .2),
+    ingredient_cell(pdf, col_w * .4, ch, "prepack_room_section", "Green Beans", "Green Beans")
+    for value, width in [(fmt_qty(qty), .2),
                          (str(meals), .2), (fmt_int_up(qty * meals), .2)]:
         pdf.cell(col_w * width, ch, value, 1)
     pdf.ln(ch)
@@ -389,18 +394,18 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
             batches = math.ceil((amt + extra) / divisor) if divisor else 1
 
         table_title(x, name)
-        table_headers(x, [("Ingredient", 0.22), ("Qty/Batch", 0.18), ("Amount", 0.18), ("Total", 0.21), ("Batches", 0.21)])
+        table_headers(x, [("Ingredient", 0.4), ("Qty/Batch", 0.16), ("Amount", 0.13), ("Total", 0.17), ("Batches", 0.14)])
 
         for ing, qty in ingredients:
             total = qty * amt
             total_per_batch = math.ceil(total / batches) if batches else total
 
             pdf.set_x(x)
-            pdf.cell(col_w * 0.22, ch, str(ing)[:20], 1)
-            pdf.cell(col_w * 0.18, ch, fmt_qty(qty), 1)
-            pdf.cell(col_w * 0.18, ch, str(int(amt)), 1)
-            pdf.cell(col_w * 0.21, ch, fmt_int_up(total_per_batch), 1)
-            pdf.cell(col_w * 0.21, ch, str(int(batches)), 1)
+            ingredient_cell(pdf, col_w * 0.4, ch, "prepack_room_section", name, ing, 20)
+            pdf.cell(col_w * 0.16, ch, fmt_qty(qty), 1)
+            pdf.cell(col_w * 0.13, ch, str(int(amt)), 1)
+            pdf.cell(col_w * 0.17, ch, fmt_int_up(total_per_batch), 1)
+            pdf.cell(col_w * 0.14, ch, str(int(batches)), 1)
             pdf.ln(ch)
 
         heights[col] = pdf.get_y() + pad
@@ -424,17 +429,17 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     pdf.set_xy(x, y)
 
     table_title(x, "Beef Burrito")
-    table_headers(x, [("Ingredient", 0.23), ("Qty", 0.17), ("Amt", 0.17), ("Total", 0.21), ("Batches", 0.22)])
+    table_headers(x, [("Ingredient", 0.4), ("Qty", 0.16), ("Amt", 0.13), ("Total", 0.17), ("Batches", 0.14)])
 
     for ing, qty in burrito_ings:
         total = qty * amt
         total_per_batch = math.ceil(total / batches) if batches else total
         pdf.set_x(x)
-        pdf.cell(col_w * 0.23, ch, ing[:20], 1)
-        pdf.cell(col_w * 0.17, ch, fmt_qty(qty), 1)
-        pdf.cell(col_w * 0.17, ch, str(int(amt)), 1)
-        pdf.cell(col_w * 0.21, ch, fmt_int_up(total_per_batch), 1)
-        pdf.cell(col_w * 0.22, ch, str(int(batches)), 1)
+        ingredient_cell(pdf, col_w * 0.4, ch, "prepack_room_section", "Beef Burrito", ing, 20)
+        pdf.cell(col_w * 0.16, ch, fmt_qty(qty), 1)
+        pdf.cell(col_w * 0.13, ch, str(int(amt)), 1)
+        pdf.cell(col_w * 0.17, ch, fmt_int_up(total_per_batch), 1)
+        pdf.cell(col_w * 0.14, ch, str(int(batches)), 1)
         pdf.ln(ch)
 
     heights[col] = pdf.get_y() + pad
@@ -450,17 +455,17 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     pdf.set_xy(x, y)
 
     table_title(x, "Butter Chicken")
-    table_headers(x, [("Ingredient", 0.23), ("Qty", 0.17), ("Amt", 0.17), ("Total", 0.21), ("Batches", 0.22)])
+    table_headers(x, [("Ingredient", 0.4), ("Qty", 0.16), ("Amt", 0.13), ("Total", 0.17), ("Batches", 0.14)])
 
     for ing, qty in bc_ings:
         total = qty * bc_meals
         total_per_batch = math.ceil(total / bc_batches) if bc_batches else total
         pdf.set_x(x)
-        pdf.cell(col_w * 0.23, ch, ing[:20], 1)
-        pdf.cell(col_w * 0.17, ch, fmt_qty(qty), 1)
-        pdf.cell(col_w * 0.17, ch, str(int(bc_meals)), 1)
-        pdf.cell(col_w * 0.21, ch, fmt_int_up(total_per_batch), 1)
-        pdf.cell(col_w * 0.22, ch, str(int(bc_batches)), 1)
+        ingredient_cell(pdf, col_w * 0.4, ch, "prepack_room_section", "Butter Chicken", ing, 20)
+        pdf.cell(col_w * 0.16, ch, fmt_qty(qty), 1)
+        pdf.cell(col_w * 0.13, ch, str(int(bc_meals)), 1)
+        pdf.cell(col_w * 0.17, ch, fmt_int_up(total_per_batch), 1)
+        pdf.cell(col_w * 0.14, ch, str(int(bc_batches)), 1)
         pdf.ln(ch)
 
     heights[col] = pdf.get_y() + pad
@@ -502,7 +507,7 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
             table_total += total
 
             pdf.set_x(x)
-            pdf.cell(col_w * 0.44, ch, str(desc)[:26], 1)
+            ingredient_cell(pdf, col_w * 0.44, ch, "prepack_room_section", title, desc, 26)
             pdf.cell(col_w * 0.18, ch, str(int(meals or 0)), 1)
             pdf.cell(col_w * 0.18, ch, "" if qty is None else fmt_qty(qty), 1)
             pdf.cell(col_w * 0.20, ch, fmt_int_up(total), 1)
@@ -587,7 +592,8 @@ def draw_prepack_room_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, st
     table_headers(x, [("Ingredient", .32), ("Meals", .16), ("Units", .14),
                       ("Total", .18), ("Bags (21)", .21)])
     pdf.set_x(x)
-    for value, width in [("Meatballs", .32), (str(meatball_meals), .16), ("3", .14),
+    ingredient_cell(pdf, col_w * .32, ch, "prepack_room_section", "Cooked Meatballs", "Meatballs")
+    for value, width in [(str(meatball_meals), .16), ("3", .14),
                          (str(meatball_units), .18), (str(meatball_bags), .21)]:
         pdf.cell(col_w * width, ch, value, 1)
     pdf.ln(ch)

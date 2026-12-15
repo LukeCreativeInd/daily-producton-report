@@ -1,3 +1,4 @@
+from ingredient_labels import ingredient_cell
 from quantities import normalize_meal_totals
 import math
 
@@ -62,7 +63,7 @@ def draw_chicken_mixing_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, 
 
         pdf.set_font("Arial", "B", 8)
         pdf.set_x(x)
-        for h, w in [("Ingredient", 0.22), ("Qty/Batch", 0.18), ("Amount", 0.18), ("Total", 0.21), ("Batches", 0.21)]:
+        for h, w in [("Ingredient", 0.4), ("Qty/Batch", 0.16), ("Amount", 0.13), ("Total", 0.17), ("Batches", 0.14)]:
             pdf.cell(col_w * w, ch, h, 1)
         pdf.ln(ch)
 
@@ -72,14 +73,14 @@ def draw_chicken_mixing_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, 
             total_per_batch = math.ceil(total / batches) if batches else total
 
             pdf.set_x(x)
-            pdf.cell(col_w * 0.22, ch, str(ing), 1)
+            ingredient_cell(pdf, col_w * 0.4, ch, "chicken_mixing_section", name, ing)
             # Weights/totals: 2dp
-            pdf.cell(col_w * 0.18, ch, fmt_int_up(qty), 1)
+            pdf.cell(col_w * 0.16, ch, fmt_int_up(qty), 1)
             # Meal count: integer
-            pdf.cell(col_w * 0.18, ch, str(int(amt)), 1)
-            pdf.cell(col_w * 0.21, ch, fmt_int_up(total_per_batch), 1)
+            pdf.cell(col_w * 0.13, ch, str(int(amt)), 1)
+            pdf.cell(col_w * 0.17, ch, fmt_int_up(total_per_batch), 1)
             # Batches: integer
-            pdf.cell(col_w * 0.21, ch, str(int(batches)), 1)
+            pdf.cell(col_w * 0.14, ch, str(int(batches)), 1)
             pdf.ln(ch)
 
         heights[col] = pdf.get_y() + pad

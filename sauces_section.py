@@ -1,3 +1,4 @@
+from ingredient_labels import ingredient_cell
 from quantities import normalize_meal_totals
 import math
 from utils import fmt_int_up, fmt_weight
@@ -64,7 +65,7 @@ def draw_sauces_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y=
         for ing, am in data["ingredients"]:
             req_ing = (am * tm) if isinstance(am, (int, float)) and isinstance(tm, (int, float)) else 0
             pdf.set_x(x)
-            pdf.cell(col_w * 0.3, ch, str(ing)[:20], 1)
+            ingredient_cell(pdf, col_w * 0.3, ch, "sauces_section", name, ing, 20)
             pdf.cell(col_w * 0.2, ch, fmt_int_up(am), 1)
             pdf.cell(col_w * 0.2, ch, str(int(tm)), 1)
             pdf.cell(col_w * 0.3, ch, fmt_int_up(req_ing), 1)

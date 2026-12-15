@@ -1,3 +1,4 @@
+from ingredient_labels import ingredient_cell
 from quantities import normalize_meal_totals
 import math
 from utils import fmt_int_up, fmt_qty
@@ -159,7 +160,7 @@ def draw_recipes_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y
 
         pdf.set_x(x)
         pdf.set_font("Arial", "B", 8)
-        for h, w in [("Ingredient", 0.3), ("Qty/Meal", 0.15), ("Meals", 0.15), ("Batch Total", 0.25), ("Batch", 0.15)]:
+        for h, w in [("Ingredient", 0.4), ("Qty/Meal", 0.14), ("Meals", 0.12), ("Batch Total", 0.20), ("Batch", 0.14)]:
             pdf.cell(col_w * w, ch, h, 1)
         pdf.ln(ch)
 
@@ -177,11 +178,11 @@ def draw_recipes_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y
                 bl = ""
 
             pdf.set_x(x)
-            pdf.cell(col_w * 0.3, ch, ing[:20], 1)
-            pdf.cell(col_w * 0.15, ch, fmt_qty(qty), 1)
-            pdf.cell(col_w * 0.15, ch, str(tot), 1)
-            pdf.cell(col_w * 0.25, ch, fmt_int_up(bt), 1)
-            pdf.cell(col_w * 0.15, ch, bl, 1)
+            ingredient_cell(pdf, col_w * 0.4, ch, "recipes_section", name, ing, 20)
+            pdf.cell(col_w * 0.14, ch, fmt_qty(qty), 1)
+            pdf.cell(col_w * 0.12, ch, str(tot), 1)
+            pdf.cell(col_w * 0.20, ch, fmt_int_up(bt), 1)
+            pdf.cell(col_w * 0.14, ch, bl, 1)
             pdf.ln(ch)
 
         if "sub_section" in data:
@@ -192,7 +193,7 @@ def draw_recipes_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y
 
             pdf.set_x(x)
             pdf.set_font("Arial", "B", 8)
-            for h, w in [("Ingredient", 0.3), ("Qty/Meal", 0.15), ("Meals", 0.15), ("Total", 0.25), ("", 0.15)]:
+            for h, w in [("Ingredient", 0.4), ("Qty/Meal", 0.14), ("Meals", 0.12), ("Total", 0.20), ("", 0.14)]:
                 pdf.cell(col_w * w, ch, h, 1)
             pdf.ln(ch)
 
@@ -200,11 +201,11 @@ def draw_recipes_section(pdf, meal_totals, xpos, col_w, ch, pad, bottom, start_y
             for ingr, per in subsec["ingredients"].items():
                 adj = per * tot
                 pdf.set_x(x)
-                pdf.cell(col_w * 0.3, ch, str(ingr)[:20], 1)
-                pdf.cell(col_w * 0.15, ch, fmt_qty(per), 1)
-                pdf.cell(col_w * 0.15, ch, str(tot), 1)
-                pdf.cell(col_w * 0.25, ch, fmt_int_up(adj), 1)
-                pdf.cell(col_w * 0.15, ch, "", 1)
+                ingredient_cell(pdf, col_w * 0.4, ch, "recipes_section", name + " / " + subsec["title"], ingr, 20)
+                pdf.cell(col_w * 0.14, ch, fmt_qty(per), 1)
+                pdf.cell(col_w * 0.12, ch, str(tot), 1)
+                pdf.cell(col_w * 0.20, ch, fmt_int_up(adj), 1)
+                pdf.cell(col_w * 0.14, ch, "", 1)
                 pdf.ln(ch)
 
         heights[col] = pdf.get_y() + pad

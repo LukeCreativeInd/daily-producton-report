@@ -1,3 +1,4 @@
+from ingredient_labels import ingredient_cell
 from quantities import normalize_meal_totals
 from bulk_section import roasted_potato_requirements
 import math
@@ -45,9 +46,10 @@ def draw_meat_veg_section(
         pdf.set_font("Arial", "", 8)
         return pdf.get_y()
 
-    def draw_row(x, y, values, fracs):
+    def draw_row(x, y, values, fracs, table):
         pdf.set_xy(x, y)
-        for v, f in zip(values, fracs):
+        ingredient_cell(pdf, col_w * fracs[0], ch, "meat_veg_section", table, values[0])
+        for v, f in zip(values[1:], fracs[1:]):
             pdf.cell(col_w * f, ch, str(v), 1)
         return y + ch
 
@@ -175,11 +177,11 @@ def draw_meat_veg_section(
     # Render Veg (left)
     y_left = draw_table_header(left_x, y0, "Veg Prep", [("Veg Prep", 0.7), ("Amount (g)", 0.3)])
     for name, amt in veg_prep:
-        y_left = draw_row(left_x, y_left, [name, fmt_int_up(amt)], [0.7, 0.3])
+        y_left = draw_row(left_x, y_left, [name, fmt_int_up(amt)], [0.7, 0.3], "Veg Prep")
 
     # Render Meat (right)
     y_right = draw_table_header(right_x, y0, "Meat Order", [("Meat Type", 0.6), ("Amount (g)", 0.4)])
     for name, amt in meat_order:
-        y_right = draw_row(right_x, y_right, [name, fmt_int_up(amt)], [0.6, 0.4])
+        y_right = draw_row(right_x, y_right, [name, fmt_int_up(amt)], [0.6, 0.4], "Meat Order")
 
     return max(y_left, y_right) + pad
