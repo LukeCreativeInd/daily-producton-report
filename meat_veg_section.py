@@ -158,14 +158,14 @@ def draw_meat_veg_section(
 
     # ---------- Veg Prep (LEFT column) ----------
     veg_prep = [
-        ("10MM DICED CARROT", get_batch_total("Lebanese Beef Stew", "Carrot")),
+        ("20MM DICED CARROT", get_batch_total("Lebanese Beef Stew", "Carrot")
+         + get_bulk_total("Sunday Roast Vegetables", "Roast Carrot Discs")),
         ("20MM DICED POTATO (LEBO)", get_batch_total("Lebanese Beef Stew", "Potato")),
         ("30MM MONGOLIAN CAPSICUM", get_batch_total("Mongolian Beef", "Capsicum")),
         ("30MM MONGOLIAN ONION", get_batch_total("Mongolian Beef", "Onion")),
         ("BROCCOLI", get_batch_total("Chicken and Broccoli Pasta", "Broccoli")
          + get_bulk_total("Creamy Fettuccine", "Steamed Broccoli")),
         ("30MM DICED PUMPKIN", get_bulk_total("Sunday Roast Vegetables", "Roast Diced Pumpkin")),
-        ("20MM DICED CARROT", get_bulk_total("Sunday Roast Vegetables", "Roast Carrot Discs")),
         ("LEMON POTATO WEDGES", get_bulk_total("Roasted Lemon Potatoes", "Potatoes")),
         ("PARMA POTATO WEDGES", get_bulk_total("Roasted Parma Potatoes", "Roasted Potatoes")),
         ("20MM THAI POTATO", get_bulk_total("Roasted Thai Potatoes", "Potato")),

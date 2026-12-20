@@ -27,4 +27,12 @@ def canonical_meal_name(name):
     value = str(name).strip()
     if value.casefold() in ('naked chicken parma', 'chicken parma', 'chicken parma with seasoned potato'):
         return 'Chicken Parma'
+    # Made Active sells the same recipe under a different storefront title.
+    # Resolve only this meal's known spellings; keep unrelated names unchanged.
+    chicken_name = ' '.join(value.casefold().replace('&', ' and ').split())
+    if chicken_name in (
+        'chicken with green beans and sweet potato',
+        'chicken with sweet potato and beans',
+    ):
+        return 'Chicken with Sweet Potato and Beans'
     return value
